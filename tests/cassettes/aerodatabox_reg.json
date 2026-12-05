@@ -1,0 +1,89 @@
+{
+ "_note": "SYNTHETIC: hand-built from the published AeroDataBox OpenAPI spec, not recorded from the live API",
+ "body": [
+  {
+   "number": "AA 99",
+   "status": "Arrived",
+   "departure": {
+    "airport": {
+     "icao": "KDFW",
+     "name": "KDFW"
+    },
+    "scheduledTime": {
+     "utc": "2024-01-12 13:00Z",
+     "local": "2024-01-12 13:00+00:00"
+    },
+    "quality": [
+     "Basic"
+    ],
+    "revisedTime": {
+     "utc": "2024-01-12 14:20Z",
+     "local": "2024-01-12 14:20+00:00"
+    }
+   },
+   "arrival": {
+    "airport": {
+     "icao": "KORD",
+     "name": "KORD"
+    },
+    "scheduledTime": {
+     "utc": "2024-01-12 15:30Z",
+     "local": "2024-01-12 15:30+00:00"
+    },
+    "quality": [
+     "Basic"
+    ],
+    "revisedTime": {
+     "utc": "2024-01-12 16:55Z",
+     "local": "2024-01-12 16:55+00:00"
+    }
+   },
+   "aircraft": {
+    "reg": "N000XX"
+   },
+   "isCargo": false,
+   "codeshareStatus": "IsOperator",
+   "lastUpdatedUtc": "2024-01-12 13:00Z"
+  },
+  {
+   "number": "AA 100",
+   "status": "Delayed",
+   "departure": {
+    "airport": {
+     "icao": "KORD",
+     "name": "KORD"
+    },
+    "scheduledTime": {
+     "utc": "2024-01-12 18:00Z",
+     "local": "2024-01-12 18:00+00:00"
+    },
+    "quality": [
+     "Basic"
+    ],
+    "revisedTime": {
+     "utc": "2024-01-12 19:30Z",
+     "local": "2024-01-12 19:30+00:00"
+    }
+   },
+   "arrival": {
+    "airport": {
+     "icao": "KJFK",
+     "name": "KJFK"
+    },
+    "scheduledTime": {
+     "utc": "2024-01-12 20:30Z",
+     "local": "2024-01-12 20:30+00:00"
+    },
+    "quality": [
+     "Basic"
+    ]
+   },
+   "aircraft": {
+    "reg": "N000XX"
+   },
+   "isCargo": false,
+   "codeshareStatus": "IsOperator",
+   "lastUpdatedUtc": "2024-01-12 18:00Z"
+  }
+ ]
+}

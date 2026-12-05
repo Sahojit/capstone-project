@@ -1,0 +1,49 @@
+{
+ "_note": "SYNTHETIC: hand-built from the published AeroDataBox OpenAPI spec, not recorded from the live API",
+ "body": [
+  {
+   "number": "AA 100",
+   "status": "Delayed",
+   "departure": {
+    "airport": {
+     "icao": "KORD",
+     "name": "KORD"
+    },
+    "scheduledTime": {
+     "utc": "2024-01-12 18:00Z",
+     "local": "2024-01-12 18:00+00:00"
+    },
+    "quality": [
+     "Basic"
+    ],
+    "revisedTime": {
+     "utc": "2024-01-12 19:30Z",
+     "local": "2024-01-12 19:30+00:00"
+    }
+   },
+   "arrival": {
+    "airport": {
+     "icao": "KJFK",
+     "name": "KJFK"
+    },
+    "scheduledTime": {
+     "utc": "2024-01-12 20:30Z",
+     "local": "2024-01-12 20:30+00:00"
+    },
+    "quality": [
+     "Basic"
+    ],
+    "revisedTime": {
+     "utc": "2024-01-12 22:00Z",
+     "local": "2024-01-12 22:00+00:00"
+    }
+   },
+   "aircraft": {
+    "reg": "N000XX"
+   },
+   "isCargo": false,
+   "codeshareStatus": "IsOperator",
+   "lastUpdatedUtc": "2024-01-12 18:00Z"
+  }
+ ]
+}

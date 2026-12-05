@@ -1,0 +1,843 @@
+{
+ "model": "ollama_chat/llama3.1:8b",
+ "train_rows": 21369,
+ "test_rows": 4200,
+ "subset_rows": 300,
+ "full_test": {
+  "majority": {
+   "n": 4200,
+   "macro_f1": 0.0476,
+   "accuracy": 0.1667,
+   "per_class": {
+    "CARRIER": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 700
+    },
+    "WEATHER": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 700
+    },
+    "NAS": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 700
+    },
+    "LATE_AIRCRAFT": {
+     "precision": 0.167,
+     "recall": 1.0,
+     "f1": 0.286,
+     "support": 700
+    },
+    "SECURITY": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 700
+    },
+    "MIXED": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 700
+    }
+   },
+   "confusion": {
+    "rows_true": [
+     "CARRIER",
+     "WEATHER",
+     "NAS",
+     "LATE_AIRCRAFT",
+     "SECURITY",
+     "MIXED"
+    ],
+    "cols_pred": [
+     "CARRIER",
+     "WEATHER",
+     "NAS",
+     "LATE_AIRCRAFT",
+     "SECURITY",
+     "MIXED",
+     "UNKNOWN"
+    ],
+    "counts": [
+     [
+      0,
+      0,
+      0,
+      700,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      700,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      700,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      700,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      700,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      700,
+      0,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  "rules": {
+   "n": 4200,
+   "macro_f1": 0.1977,
+   "accuracy": 0.2874,
+   "per_class": {
+    "CARRIER": {
+     "precision": 0.233,
+     "recall": 0.576,
+     "f1": 0.332,
+     "support": 700
+    },
+    "WEATHER": {
+     "precision": 0.4,
+     "recall": 0.277,
+     "f1": 0.327,
+     "support": 700
+    },
+    "NAS": {
+     "precision": 0.261,
+     "recall": 0.044,
+     "f1": 0.076,
+     "support": 700
+    },
+    "LATE_AIRCRAFT": {
+     "precision": 0.31,
+     "recall": 0.827,
+     "f1": 0.451,
+     "support": 700
+    },
+    "SECURITY": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 700
+    },
+    "MIXED": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 700
+    }
+   },
+   "confusion": {
+    "rows_true": [
+     "CARRIER",
+     "WEATHER",
+     "NAS",
+     "LATE_AIRCRAFT",
+     "SECURITY",
+     "MIXED"
+    ],
+    "cols_pred": [
+     "CARRIER",
+     "WEATHER",
+     "NAS",
+     "LATE_AIRCRAFT",
+     "SECURITY",
+     "MIXED",
+     "UNKNOWN"
+    ],
+    "counts": [
+     [
+      403,
+      50,
+      23,
+      224,
+      0,
+      0,
+      0
+     ],
+     [
+      165,
+      194,
+      17,
+      324,
+      0,
+      0,
+      0
+     ],
+     [
+      340,
+      145,
+      31,
+      184,
+      0,
+      0,
+      0
+     ],
+     [
+      104,
+      11,
+      6,
+      579,
+      0,
+      0,
+      0
+     ],
+     [
+      452,
+      37,
+      21,
+      190,
+      0,
+      0,
+      0
+     ],
+     [
+      264,
+      48,
+      21,
+      367,
+      0,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  "xgboost": {
+   "n": 4200,
+   "macro_f1": 0.4462,
+   "accuracy": 0.4588,
+   "per_class": {
+    "CARRIER": {
+     "precision": 0.337,
+     "recall": 0.39,
+     "f1": 0.362,
+     "support": 700
+    },
+    "WEATHER": {
+     "precision": 0.509,
+     "recall": 0.481,
+     "f1": 0.495,
+     "support": 700
+    },
+    "NAS": {
+     "precision": 0.372,
+     "recall": 0.446,
+     "f1": 0.406,
+     "support": 700
+    },
+    "LATE_AIRCRAFT": {
+     "precision": 0.607,
+     "recall": 0.681,
+     "f1": 0.642,
+     "support": 700
+    },
+    "SECURITY": {
+     "precision": 0.738,
+     "recall": 0.169,
+     "f1": 0.274,
+     "support": 700
+    },
+    "MIXED": {
+     "precision": 0.434,
+     "recall": 0.586,
+     "f1": 0.499,
+     "support": 700
+    }
+   },
+   "confusion": {
+    "rows_true": [
+     "CARRIER",
+     "WEATHER",
+     "NAS",
+     "LATE_AIRCRAFT",
+     "SECURITY",
+     "MIXED"
+    ],
+    "cols_pred": [
+     "CARRIER",
+     "WEATHER",
+     "NAS",
+     "LATE_AIRCRAFT",
+     "SECURITY",
+     "MIXED",
+     "UNKNOWN"
+    ],
+    "counts": [
+     [
+      273,
+      87,
+      172,
+      52,
+      12,
+      104,
+      0
+     ],
+     [
+      76,
+      337,
+      137,
+      61,
+      5,
+      84,
+      0
+     ],
+     [
+      141,
+      90,
+      312,
+      26,
+      11,
+      120,
+      0
+     ],
+     [
+      38,
+      45,
+      13,
+      477,
+      6,
+      121,
+      0
+     ],
+     [
+      210,
+      66,
+      162,
+      39,
+      118,
+      105,
+      0
+     ],
+     [
+      72,
+      37,
+      42,
+      131,
+      8,
+      410,
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "same_split": {
+  "majority": {
+   "n": 300,
+   "macro_f1": 0.0476,
+   "accuracy": 0.1667,
+   "per_class": {
+    "CARRIER": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 50
+    },
+    "WEATHER": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 50
+    },
+    "NAS": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 50
+    },
+    "LATE_AIRCRAFT": {
+     "precision": 0.167,
+     "recall": 1.0,
+     "f1": 0.286,
+     "support": 50
+    },
+    "SECURITY": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 50
+    },
+    "MIXED": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 50
+    }
+   },
+   "confusion": {
+    "rows_true": [
+     "CARRIER",
+     "WEATHER",
+     "NAS",
+     "LATE_AIRCRAFT",
+     "SECURITY",
+     "MIXED"
+    ],
+    "cols_pred": [
+     "CARRIER",
+     "WEATHER",
+     "NAS",
+     "LATE_AIRCRAFT",
+     "SECURITY",
+     "MIXED",
+     "UNKNOWN"
+    ],
+    "counts": [
+     [
+      0,
+      0,
+      0,
+      50,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      50,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      50,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      50,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      50,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      50,
+      0,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  "rules": {
+   "n": 300,
+   "macro_f1": 0.2116,
+   "accuracy": 0.2967,
+   "per_class": {
+    "CARRIER": {
+     "precision": 0.268,
+     "recall": 0.66,
+     "f1": 0.382,
+     "support": 50
+    },
+    "WEATHER": {
+     "precision": 0.444,
+     "recall": 0.24,
+     "f1": 0.312,
+     "support": 50
+    },
+    "NAS": {
+     "precision": 0.455,
+     "recall": 0.1,
+     "f1": 0.164,
+     "support": 50
+    },
+    "LATE_AIRCRAFT": {
+     "precision": 0.281,
+     "recall": 0.78,
+     "f1": 0.413,
+     "support": 50
+    },
+    "SECURITY": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 50
+    },
+    "MIXED": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 50
+    }
+   },
+   "confusion": {
+    "rows_true": [
+     "CARRIER",
+     "WEATHER",
+     "NAS",
+     "LATE_AIRCRAFT",
+     "SECURITY",
+     "MIXED"
+    ],
+    "cols_pred": [
+     "CARRIER",
+     "WEATHER",
+     "NAS",
+     "LATE_AIRCRAFT",
+     "SECURITY",
+     "MIXED",
+     "UNKNOWN"
+    ],
+    "counts": [
+     [
+      33,
+      3,
+      1,
+      13,
+      0,
+      0,
+      0
+     ],
+     [
+      11,
+      12,
+      1,
+      26,
+      0,
+      0,
+      0
+     ],
+     [
+      20,
+      5,
+      5,
+      20,
+      0,
+      0,
+      0
+     ],
+     [
+      8,
+      2,
+      1,
+      39,
+      0,
+      0,
+      0
+     ],
+     [
+      33,
+      1,
+      0,
+      16,
+      0,
+      0,
+      0
+     ],
+     [
+      18,
+      4,
+      3,
+      25,
+      0,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  "xgboost": {
+   "n": 300,
+   "macro_f1": 0.4001,
+   "accuracy": 0.4067,
+   "per_class": {
+    "CARRIER": {
+     "precision": 0.312,
+     "recall": 0.3,
+     "f1": 0.306,
+     "support": 50
+    },
+    "WEATHER": {
+     "precision": 0.511,
+     "recall": 0.46,
+     "f1": 0.484,
+     "support": 50
+    },
+    "NAS": {
+     "precision": 0.288,
+     "recall": 0.38,
+     "f1": 0.328,
+     "support": 50
+    },
+    "LATE_AIRCRAFT": {
+     "precision": 0.537,
+     "recall": 0.58,
+     "f1": 0.558,
+     "support": 50
+    },
+    "SECURITY": {
+     "precision": 0.9,
+     "recall": 0.18,
+     "f1": 0.3,
+     "support": 50
+    },
+    "MIXED": {
+     "precision": 0.351,
+     "recall": 0.54,
+     "f1": 0.425,
+     "support": 50
+    }
+   },
+   "confusion": {
+    "rows_true": [
+     "CARRIER",
+     "WEATHER",
+     "NAS",
+     "LATE_AIRCRAFT",
+     "SECURITY",
+     "MIXED"
+    ],
+    "cols_pred": [
+     "CARRIER",
+     "WEATHER",
+     "NAS",
+     "LATE_AIRCRAFT",
+     "SECURITY",
+     "MIXED",
+     "UNKNOWN"
+    ],
+    "counts": [
+     [
+      15,
+      8,
+      17,
+      2,
+      1,
+      7,
+      0
+     ],
+     [
+      5,
+      23,
+      11,
+      5,
+      0,
+      6,
+      0
+     ],
+     [
+      7,
+      6,
+      19,
+      5,
+      0,
+      13,
+      0
+     ],
+     [
+      4,
+      1,
+      1,
+      29,
+      0,
+      15,
+      0
+     ],
+     [
+      13,
+      3,
+      13,
+      3,
+      9,
+      9,
+      0
+     ],
+     [
+      4,
+      4,
+      5,
+      10,
+      0,
+      27,
+      0
+     ]
+    ]
+   }
+  },
+  "agent": {
+   "n": 300,
+   "macro_f1": 0.0612,
+   "accuracy": 0.1667,
+   "per_class": {
+    "CARRIER": {
+     "precision": 1.0,
+     "recall": 0.02,
+     "f1": 0.039,
+     "support": 50
+    },
+    "WEATHER": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 50
+    },
+    "NAS": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 50
+    },
+    "LATE_AIRCRAFT": {
+     "precision": 0.171,
+     "recall": 0.96,
+     "f1": 0.29,
+     "support": 50
+    },
+    "SECURITY": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 50
+    },
+    "MIXED": {
+     "precision": 0.333,
+     "recall": 0.02,
+     "f1": 0.038,
+     "support": 50
+    }
+   },
+   "confusion": {
+    "rows_true": [
+     "CARRIER",
+     "WEATHER",
+     "NAS",
+     "LATE_AIRCRAFT",
+     "SECURITY",
+     "MIXED"
+    ],
+    "cols_pred": [
+     "CARRIER",
+     "WEATHER",
+     "NAS",
+     "LATE_AIRCRAFT",
+     "SECURITY",
+     "MIXED",
+     "UNKNOWN"
+    ],
+    "counts": [
+     [
+      1,
+      0,
+      0,
+      48,
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      47,
+      0,
+      0,
+      3
+     ],
+     [
+      0,
+      0,
+      0,
+      47,
+      0,
+      1,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      48,
+      0,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      46,
+      0,
+      0,
+      4
+     ],
+     [
+      0,
+      0,
+      0,
+      45,
+      0,
+      1,
+      4
+     ]
+    ]
+   }
+  }
+ },
+ "agent_runtime": {
+  "invalid_responses": 0,
+  "p50_latency_ms": 46186,
+  "p95_latency_ms": 72587,
+  "mean_prompt_tokens": 3744,
+  "total_cost_usd": 0.0
+ }
+}
