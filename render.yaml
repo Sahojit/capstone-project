@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: delay-copilot-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: standard   # the embedding and rerank models need about 2 GB of RAM; free (512 MB) will crash
+    healthCheckPath: /v1/healthz
+    envVars:
+      - key: FLIGHT_PROVIDER
+        value: aerodatabox   # BTS replay data is not in the image
+      - key: LITELLM_CLASSIFY_MODEL
+        value: groq/openai/gpt-oss-20b
+      - key: LITELLM_DRAFT_MODEL
+        value: groq/openai/gpt-oss-120b
+      - key: GROQ_API_KEY
+        sync: false
+      - key: AERODATABOX_API_KEY
+        sync: false
+      - key: AERODATABOX_HOST
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: LANGFUSE_PUBLIC_KEY
+        sync: false
+      - key: LANGFUSE_SECRET_KEY
+        sync: false
+      - key: LANGFUSE_HOST
+        sync: false
