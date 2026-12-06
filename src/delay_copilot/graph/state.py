@@ -19,6 +19,8 @@ class DiagnosisState(TypedDict, total=False):
     model_id: str
     latency_ms: int
     diagnosis: dict[str, Any]
+    facts: dict[str, Any]
     jurisdiction: dict[str, Any]
+    retrieval: dict[str, Any]
     entitlement: dict[str, Any]
     claim: dict[str, Any] | None

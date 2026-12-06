@@ -1,0 +1,41 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Delay Copilot demo</title>
+<style>
+  body { font: 15px system-ui; max-width: 760px; margin: 2rem auto; padding: 0 1rem; }
+  input, button { font: inherit; padding: .4rem .6rem; }
+  li { margin: .2rem 0; } pre { white-space: pre-wrap; background: #f4f4f6; padding: 1rem; }
+</style>
+<h1>Delay Copilot</h1>
+<form id="f">
+  <input id="flight" value="AA1143" aria-label="Flight number">
+  <input id="date" type="date" value="2024-01-12" aria-label="Date">
+  <button>Diagnose</button>
+</form>
+<ol id="steps"></ol>
+<pre id="out" hidden></pre>
+<p><small>This is not legal advice.</small></p>
+<script>
+const $ = (id) => document.getElementById(id);
+$("f").onsubmit = async (e) => {
+  e.preventDefault();
+  $("steps").innerHTML = ""; $("out").hidden = true;
+  const r = await fetch("/v1/diagnose", {
+    method: "POST", headers: {"content-type": "application/json"},
+    body: JSON.stringify({flight_no: $("flight").value, date: $("date").value}),
+  });
+  if (r.status !== 202) { $("out").hidden = false; $("out").textContent = await r.text(); return; }
+  const {diagnosis_id} = await r.json();
+  const es = new EventSource(`/v1/diagnose/${diagnosis_id}/stream`);
+  es.addEventListener("node", (m) => {
+    const n = JSON.parse(m.data);
+    $("steps").insertAdjacentHTML("beforeend", `<li>${n.node} (${(n.duration_ms / 1000).toFixed(1)} s)</li>`);
+  });
+  es.addEventListener("end", async () => {
+    es.close();
+    const d = await (await fetch(`/v1/diagnose/${diagnosis_id}`)).json();
+    $("out").hidden = false;
+    $("out").textContent = JSON.stringify({result: d.result, entitlement: d.entitlement, error: d.error}, null, 2);
+  });
+};
+</script>

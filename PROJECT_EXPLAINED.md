@@ -42,7 +42,7 @@ The main finding so far is a negative one: **our LLM classifier (a small local m
 
 **A 30-second version to say aloud:**
 
-> "Airlines often tell passengers very little about why a flight is late. Our system gathers the flight record, the earlier flights of the same aircraft and the airport weather, freezes that evidence, and asks a language model to name the cause using only that evidence. If the cause is a late incoming aircraft, we trace back up to three flights to find where the delay started. We tested the classifier on US government delay data against three baselines. A small local model did not beat a simple rule-based method, and we report that honestly. The passenger-rights and claim-drafting parts are designed but not yet built."
+> "Airlines often tell passengers very little about why a flight is late. Our system gathers the flight record, the earlier flights of the same aircraft and the airport weather, freezes that evidence, and asks a language model to name the cause using only that evidence. If the cause is a late incoming aircraft, we trace back up to three flights to find where the delay started. We tested the classifier on US government delay data against three baselines. A small local model did not beat a simple rule-based method, and we report that honestly. The passenger-rights rules and claim drafting are built and checked on a separate hand-made test set."
 
 ---
 
@@ -79,7 +79,7 @@ The main finding so far is a negative one: **our LLM classifier (a small local m
 | **Backtest** | Testing a method on past data where the true answer is known. |
 | **Baseline** | A simpler method used for comparison. |
 | **Data leakage** | Accidentally letting the model see information it would not have had at prediction time, which makes results look better than they are. |
-| **RAG** | Retrieval-Augmented Generation: first search documents, then give the found text to a model. Planned, not built. |
+| **RAG** | Retrieval-Augmented Generation: first search documents, then give the found text to a model. Used for the regulation search (Phase 4). |
 
 ---
 
@@ -92,10 +92,10 @@ The project was planned in five phases.
 | **1. Foundation** | Project setup, data contracts, data-collection tools, evidence snapshot | ✅ Built. Demonstrated on historical (BTS) data. |
 | **2. Agent and API** | LangGraph pipeline, LLM classifier, propagation trace, web API, crash recovery | ✅ Built. Crash recovery demonstrated. Live flight data and tracing **not verified**. |
 | **3. Backtest** | Historical data, leakage guard, three baselines, metrics | ✅ Built and run. ❌ **Target not met:** the LLM did not beat the rules baseline. |
-| **4. Passenger rights** | Search over regulations, rules that compute what is owed | ❌ **Not built.** Regulation texts collected; data format defined. |
-| **5. Claim and demo** | Claim email, demo web page, model comparison, README | ❌ **Not built.** |
+| **4. Passenger rights** | Search over regulations, rules that compute what is owed | ✅ **Built.** 330 clauses, hybrid search, three rule engines, 100-case golden set. |
+| **5. Claim and demo** | Claim email, demo web page, model comparison, README | ✅ **Built.** Claim endpoint, Streamlit dashboard, `/demo` page. Model comparison partly done (see README). |
 
-Phase 4 was deliberately paused: the plan said that if the LLM lost to the rules baseline, we would stop and reconsider before building further.
+The plan said that if the LLM lost to the rules baseline, we would stop and reconsider before building Phase 4. The 8B model did lose; we went on because the rights layer is deterministic and does not depend on the model's accuracy, and we say so openly. A retest on larger Groq models is in the README.
 
 ### Things that exist but have not been verified
 
@@ -136,10 +136,10 @@ flowchart TD
     U -->|GET status or live stream| API
     API --> P
 
-    E -.planned.-> H[6. resolve_jurisdiction] -.-> I[7. check_entitlement] -.-> J[8. draft_claim]
+    E --> H[6. resolve_jurisdiction] --> I[7. check_entitlement] --> J[8. draft_claim]
 ```
 
-Steps 6 to 8 are planned and not built.
+Steps 6 to 8 are built: jurisdiction (EU261 > DGCA > US DOT), entitlement by Python rules with the clause retrieved by search, and claim drafting where the model writes prose only.
 
 **The key idea:** ordinary code decides *what to collect and in what order*. The LLM only does one narrow job: read the evidence and name the cause.
 
@@ -296,7 +296,7 @@ The real BTS data shows this chain, all flown by aircraft **N903NN** (times in U
 |---|---|
 | **Fixed order of steps**, not a free "agent" that chooses tools | A free agent may collect different evidence each run, so results could not be reproduced or compared. |
 | **The classifier uses only the frozen snapshot** | Runs can be replayed; every claim can be tied to evidence; repeat evaluations cost nothing. |
-| **Rules compute money, not the LLM** (planned) | Compensation is a lookup by law. An LLM may invent figures. |
+| **Rules compute money, not the LLM** | Compensation is a lookup by law. An LLM may invent figures. |
 | **Treat late aircraft as propagation** | It is a symptom; the useful answer is where the delay began. |
 | **`POST /diagnose` returns 202 immediately** | A diagnosis can take from seconds to minutes; a waiting request would time out. |
 | **Historical weather from IEM** | aviationweather.gov cannot serve old dates. |
@@ -490,7 +490,7 @@ The LLM was run on 300 flights only, because each answer took a long time on a l
 | `GET /v1/healthz` | Checks PostgreSQL and Redis | ✅ |
 | `GET /metrics` | Request statistics for Prometheus | ✅ |
 | `GET /docs` | Automatic interactive documentation | ✅ |
-| `POST /v1/claims/draft` | Draft the claim email | ❌ Planned |
+| `POST /v1/claims/draft` | Draft the claim email | ✅ |
 
 Example request:
 
@@ -744,7 +744,7 @@ Keys live in a local `.env` file that is not uploaded. `.env.example` lists the 
 ### Rights and law
 
 **Q29. Can your system tell me how much money I get?**
-Not yet. That is the next phase.
+Yes, for the rights layer: the 100-case golden set (a separate evaluation from BTS). Its limit is that the same people wrote the rules and the cases.
 
 **Q30. Why will you not let the LLM compute the amount?**
 Legal amounts must be exact. Rules written in code are testable; model output is not guaranteed.
@@ -848,3 +848,14 @@ The last command overwrites `backtest/report.json`.
 **Everyone should still be able to answer:** what the project does, what is finished, what the main result is, and what comes next.
 
 If you do not know an answer, say so and explain how you would find out. Do not guess numbers.
+
+
+## Addendum: Phases 4 and 5 (what was built)
+
+- **Chunking:** clause level, 330 chunks (EU261 83, Sturgeon 73, DGCA 47, US 14 CFR 260: 44, 250: 42, 259: 41). Keys look like `eu261:Article 7(1)`.
+- **Search:** Postgres full-text (`ts_rank_cd`, **not** true BM25) plus pgvector (bge-small), fused with reciprocal rank fusion (k=60), then reranked by a cross-encoder (bge-reranker-base). Ablation in `rights/retrieval_report.json`.
+- **Rule engines:** `rights/rules/eu261.py`, `dgca.py`, `us_dot.py`. They return an `Entitlement` with the cited clauses. The EU amendment applying from 23 Oct 2027 makes the engine refuse later dates.
+- **Claim validator:** rejects any money amount other than the computed one, requires the decisive clause, forbids clause numbers not in the cited set.
+- **Not implemented:** US denied-boarding compensation (Part 250). The engine returns an explicit blocking reason.
+- **Assumptions** (state these if asked): DGCA night window 2000-0300 inclusive; DGCA cancellation cash only when told under 24 h before departure or never; extraordinary is inferred from the diagnosed cause (weather, ATC, security), and an unresolved cause counts as not extraordinary; missing DGCA fare means no amount is invented.
+- **Dashboard:** `uv run streamlit run src/delay_copilot/dashboard.py`. Streamlit was added at the team's request and is outside the original spec.

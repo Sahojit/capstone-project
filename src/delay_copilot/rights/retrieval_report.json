@@ -1,0 +1,350 @@
+{
+ "queries": 44,
+ "chunks": 330,
+ "modes": {
+  "dense": {
+   "recall@1": 0.705,
+   "recall@3": 0.886,
+   "recall@5": 0.932,
+   "recall@10": 1.0,
+   "mrr": 0.817,
+   "ms_per_query": 1879,
+   "missed_at_5": [
+    {
+     "q": "my flight was cancelled and I was told only three days before",
+     "gold": [
+      "eu261:Article 5(1)"
+     ],
+     "top3": [
+      "dgca:3.3.1",
+      "dgca:3.4.2",
+      "dgca:3.3.2"
+     ]
+    },
+    {
+     "q": "denied boarding compensation 200% of basic fare maximum INR 10,000",
+     "gold": [
+      "dgca:3.2.2"
+     ],
+     "top3": [
+      "us250:§ 250.5(d)",
+      "us250:§ 250.9(b)",
+      "us250:§ 250.5(e)"
+     ]
+    },
+    {
+     "q": "Series M Part IV Rev 4 facilities for denied boarding cancellation and delays",
+     "gold": [
+      "dgca:3.4.1",
+      "dgca:3.2.2",
+      "dgca:3.3.2"
+     ],
+     "top3": [
+      "dgca:3.3.5",
+      "dgca:2.8",
+      "dgca:3.10.6"
+     ]
+    }
+   ]
+  },
+  "sparse": {
+   "recall@1": 0.091,
+   "recall@3": 0.409,
+   "recall@5": 0.545,
+   "recall@10": 0.682,
+   "mrr": 0.28,
+   "ms_per_query": 1793,
+   "missed_at_5": [
+    {
+     "q": "How much compensation am I owed for a flight under 1500 km?",
+     "gold": [
+      "eu261:Article 7(1)"
+     ],
+     "top3": [
+      "us250:§ 250.9(b)",
+      "us260:§ 260.6(a)",
+      "us259:§ 259.4(c)"
+     ]
+    },
+    {
+     "q": "when can the airline cut the compensation by half after offering another flight",
+     "gold": [
+      "eu261:Article 7(2)",
+      "sturgeon:para 63"
+     ],
+     "top3": [
+      "us250:§ 250.9(b)",
+      "us260:§ 260.6(a)",
+      "us250:§ 250.11(a)"
+     ]
+    },
+    {
+     "q": "how is the distance for compensation measured",
+     "gold": [
+      "eu261:Article 7(4)"
+     ],
+     "top3": [
+      "us250:§ 250.9(b)",
+      "us250:§ 250.5(e)",
+      "us250:§ 250.5(b)"
+     ]
+    },
+    {
+     "q": "airline not obliged to pay compensation extraordinary circumstances could not have been avoided",
+     "gold": [
+      "eu261:Article 5(3)"
+     ],
+     "top3": [
+      "us250:§ 250.9(b)",
+      "dgca:1.4",
+      "dgca:1.5"
+     ]
+    },
+    {
+     "q": "who has to prove the passenger was told about the cancellation",
+     "gold": [
+      "eu261:Article 5(4)"
+     ],
+     "top3": [
+      "us250:§ 250.9(b)",
+      "us250:§ 250.5(b)",
+      "us250:§ 250.5(a)"
+     ]
+    },
+    {
+     "q": "passengers denied boarding against their will must be compensated immediately",
+     "gold": [
+      "eu261:Article 4(3)"
+     ],
+     "top3": [
+      "us250:§ 250.9(b)",
+      "us250:§ 250.5(e)",
+      "us250:§ 250.5(b)"
+     ]
+    },
+    {
+     "q": "definition of denied boarding",
+     "gold": [
+      "eu261:Article 2(j)"
+     ],
+     "top3": [
+      "us250:§ 250.9(b)",
+      "us250:§ 250.5(e)",
+      "us250:§ 250.9(a)"
+     ]
+    },
+    {
+     "q": "what does cancellation mean non-operation of a planned flight",
+     "gold": [
+      "eu261:Article 2(l)"
+     ],
+     "top3": [
+      "us250:§ 250.9(b)",
+      "us259:§ 259.4(c)",
+      "us260:§ 260.6(a)"
+     ]
+    },
+    {
+     "q": "air traffic management decision causing a long or overnight delay",
+     "gold": [
+      "eu261:Recital 15"
+     ],
+     "top3": [
+      "us259:§ 259.4(c)",
+      "dgca:1.5",
+      "us250:§ 250.9(b)"
+     ]
+    },
+    {
+     "q": "can a contract clause waive the passenger's rights",
+     "gold": [
+      "eu261:Article 15(1)"
+     ],
+     "top3": [
+      "us250:§ 250.9(b)",
+      "us250:§ 250.5(a)",
+      "us250:§ 250.5(b)"
+     ]
+    },
+    {
+     "q": "passenger with reduced mobility priority carriage",
+     "gold": [
+      "eu261:Article 11(1)"
+     ],
+     "top3": [
+      "us250:§ 250.9(b)",
+      "us250:§ 250.5(a)",
+      "us250:§ 250.5(b)"
+     ]
+    },
+    {
+     "q": "court ruling: delayed passengers can claim compensation if they arrive three hours late",
+     "gold": [
+      "sturgeon:para 61",
+      "sturgeon:para 69"
+     ],
+     "top3": [
+      "us250:§ 250.9(b)",
+      "us259:§ 259.4(c)",
+      "us250:§ 250.5(a)"
+     ]
+    },
+    {
+     "q": "no compensation when passenger gave no email id or phone number at booking",
+     "gold": [
+      "dgca:3.3.3"
+     ],
+     "top3": [
+      "us250:§ 250.9(b)",
+      "us250:§ 250.5(a)",
+      "us250:§ 250.5(b)"
+     ]
+    },
+    {
+     "q": "domestic flight delayed more than 6 hours alternate flight within 6 hours or full refund",
+     "gold": [
+      "dgca:3.4.2"
+     ],
+     "top3": [
+      "us250:§ 250.9(b)",
+      "us259:§ 259.4(c)",
+      "us260:§ 260.6(a)"
+     ]
+    },
+    {
+     "q": "hotel accommodation delay over 24 hours or flights scheduled between 2000 and 0300",
+     "gold": [
+      "dgca:3.4.3"
+     ],
+     "top3": [
+      "us250:§ 250.9(b)",
+      "us259:§ 259.4(c)",
+      "us260:§ 260.6(a)"
+     ]
+    },
+    {
+     "q": "airline need not provide facilities when delay is due to extraordinary circumstances",
+     "gold": [
+      "dgca:3.4.4"
+     ],
+     "top3": [
+      "us259:§ 259.4(c)",
+      "us250:§ 250.9(b)",
+      "us259:§ 259.5(b)"
+     ]
+    },
+    {
+     "q": "compensation paid by foreign carriers operating to India",
+     "gold": [
+      "dgca:3.6.1"
+     ],
+     "top3": [
+      "us250:§ 250.9(b)",
+      "us259:§ 259.4(c)",
+      "eu261:Article 13"
+     ]
+    },
+    {
+     "q": "file a grievance on Air Sewa",
+     "gold": [
+      "dgca:3.9.2"
+     ],
+     "top3": [
+      "us250:§ 250.9(b)",
+      "eu261:Article 13",
+      "us260:§ 260.6(a)"
+     ]
+    },
+    {
+     "q": "what is block time",
+     "gold": [
+      "dgca:2.9"
+     ],
+     "top3": [
+      "eu261:Article 5(1)",
+      "us250:§ 250.9(b)",
+      "dgca:3.4.1"
+     ]
+    },
+    {
+     "q": "Series M Part IV Rev 4 facilities for denied boarding cancellation and delays",
+     "gold": [
+      "dgca:3.4.1",
+      "dgca:3.2.2",
+      "dgca:3.3.2"
+     ],
+     "top3": [
+      "us250:§ 250.9(b)",
+      "us259:§ 259.4(c)",
+      "us250:§ 250.5(e)"
+     ]
+    }
+   ]
+  },
+  "hybrid": {
+   "recall@1": 0.455,
+   "recall@3": 0.705,
+   "recall@5": 0.909,
+   "recall@10": 0.932,
+   "mrr": 0.614,
+   "ms_per_query": 1914,
+   "missed_at_5": [
+    {
+     "q": "who has to prove the passenger was told about the cancellation",
+     "gold": [
+      "eu261:Article 5(4)"
+     ],
+     "top3": [
+      "dgca:3.3.1",
+      "eu261:Article 14(2)",
+      "us250:§ 250.9(b)"
+     ]
+    },
+    {
+     "q": "passengers denied boarding against their will must be compensated immediately",
+     "gold": [
+      "eu261:Article 4(3)"
+     ],
+     "top3": [
+      "us250:§ 250.9(b)",
+      "us250:§ 250.5(a)",
+      "us250:§ 250.5(b)"
+     ]
+    },
+    {
+     "q": "what does cancellation mean non-operation of a planned flight",
+     "gold": [
+      "eu261:Article 2(l)"
+     ],
+     "top3": [
+      "sturgeon:para 33",
+      "us260:§ 260.2 Cancelled flight or flight cancellation",
+      "eu261:Article 5(1)"
+     ]
+    },
+    {
+     "q": "Series M Part IV Rev 4 facilities for denied boarding cancellation and delays",
+     "gold": [
+      "dgca:3.4.1",
+      "dgca:3.2.2",
+      "dgca:3.3.2"
+     ],
+     "top3": [
+      "dgca:3.10.2",
+      "sturgeon:para 3",
+      "us250:§ 250.9(b)"
+     ]
+    }
+   ]
+  },
+  "hybrid_rerank": {
+   "recall@1": 0.818,
+   "recall@3": 0.955,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 0.898,
+   "ms_per_query": 2867,
+   "missed_at_5": []
+  }
+ }
+}

@@ -14,7 +14,7 @@ flowchart LR
     B --> C[freeze_snapshot]
     C --> D[classify_cause]
     D --> E[trace_propagation]
-    E -.planned.-> F[resolve_jurisdiction] -.-> G[check_entitlement] -.-> H[draft_claim]
+    E --> F[resolve_jurisdiction] --> G[check_entitlement] --> H[draft_claim]
 ```
 
 1. **Resolve** the flight and its aircraft tail number.
@@ -22,6 +22,9 @@ flowchart LR
 3. **Freeze** the evidence into a content-hashed snapshot.
 4. **Classify** the cause with an LLM that sees only the snapshot and must cite paths that exist in it.
 5. **Trace** a late-aircraft delay back through earlier legs to find where it started.
+6. **Resolve jurisdiction**: EU261, then DGCA, then US DOT, in that priority.
+7. **Check entitlement** with deterministic Python rule engines. The regulation clause is retrieved from a hybrid search index, but the amount comes from code, never from the model.
+8. **Draft the claim** email. The model writes prose only. A validator rejects any amount other than the computed one, any missing decisive clause and any invented clause number.
 
 The pipeline is a fixed LangGraph state machine with PostgreSQL checkpoints, so an interrupted diagnosis resumes where it stopped.
 
@@ -36,8 +39,11 @@ The pipeline is a fixed LangGraph state machine with PostgreSQL checkpoints, so 
 | Live flight data (AeroDataBox) | Written from the published API description, **not verified live** |
 | Langfuse tracing | Wired, **not verified** |
 | Docker Compose and Dockerfile | Written, **never run** |
-| Passenger-rights retrieval and rule engines | Not built (regulation texts collected) |
-| Claim drafting and demo page | Not built |
+| Passenger-rights retrieval (hybrid search, rerank) | Built, 330 clauses indexed in pgvector |
+| EU261, DGCA and US DOT rule engines | Built, 100-case golden set passes (see caveats) |
+| Claim drafting (`POST /v1/claims/draft`) | Built, validated against invented amounts and clauses |
+| Streamlit dashboard and `/demo` page | Built (`src/delay_copilot/dashboard.py`, `static/demo.html`) |
+| US DOT denied-boarding compensation (Part 250) | **Not implemented**; the engine says so explicitly |
 
 ## Setup
 
@@ -126,7 +132,34 @@ uv run python -m delay_copilot.backtest.evaluate --agent-per-class 50
 
 ### Passenger-rights evaluation
 
-Not available yet. BTS can validate only the **cause classifier**. The planned EU261, DGCA and US DOT paths will need a separate, hand-built set of test cases.
+BTS validates **only the cause classifier**. The rights layer is a separate evaluation:
+
+- **Golden set:** 100 hand-built cases (`tests/golden/cases.py`), scored on jurisdiction, eligibility, amount or facility, and cited clause. Expected values were worked out by hand from the clause text. Caveat: the same authors wrote the rules and the cases, so a shared misreading would pass. Cases whose name contains ASSUMPTION test a boundary the regulation leaves open.
+- **Retrieval ablation:** 44 hand-written queries with gold clauses, run over dense only, full-text only, hybrid (RRF) and hybrid plus cross-encoder rerank. Results are in `src/delay_copilot/rights/retrieval_report.json`. The full-text side uses Postgres `ts_rank_cd`, which is **not** true BM25.
+
+| Retrieval (44 queries, 330 clauses) | recall@1 | recall@5 | MRR |
+|---|---|---|---|
+| Dense only | 0.705 | 0.932 | 0.817 |
+| Full-text only | 0.091 | 0.545 | 0.280 |
+| Hybrid (RRF) | 0.455 | 0.909 | 0.614 |
+| Hybrid + rerank | 0.818 | 1.000 | 0.898 |
+
+Plain hybrid fusion scored below dense alone, because the weak full-text list pulls rankings down. The reranker fixes it. Latencies are about 2 to 3 s per query on a laptop CPU.
+
+```bash
+uv run python -m delay_copilot.rights.ingest          # load clauses into pgvector
+uv run python -m delay_copilot.rights.eval_retrieval  # retrieval ablation
+uv run pytest tests/test_golden.py                    # golden set
+```
+
+### Dashboard
+
+```bash
+FLIGHT_PROVIDER=bts uv run uvicorn --factory delay_copilot.main:create_app --port 8000
+uv run streamlit run src/delay_copilot/dashboard.py
+```
+
+Pages: how it works, diagnose a flight (live progress, diagnosis, entitlement with clause text, claim email), backtest results, a rights calculator, and the rights evaluation. A lighter page is served by the API at `/demo`.
 
 ## Limitations
 
@@ -137,10 +170,12 @@ Not available yet. BTS can validate only the **cause classifier**. The planned E
 - BTS records the aircraft that actually flew, which may not have been known before departure.
 - Only one model has been evaluated, on 300 flights.
 - The API has no authentication.
+- Rights assumptions: DGCA night window 2000 to 0300 is inclusive; DGCA cash for cancellation applies when the passenger was told less than 24 hours before departure or never; "extraordinary" is inferred from the diagnosed cause; EEA states and Switzerland are not treated as EU; the EU amendment applying from 23 October 2027 is not modelled and the engine refuses later dates.
+- If the DGCA basic fare is not provided, the engine reports that cash is owed but gives no amount.
 
 ## Tech stack
 
-Python 3.12, FastAPI, Pydantic, LangGraph, LiteLLM, instructor, PostgreSQL, SQLAlchemy, Alembic, DuckDB, Polars, XGBoost, scikit-learn, MLflow, pytest, ruff, mypy, GitHub Actions.
+Python 3.12, FastAPI, Streamlit, sentence-transformers, pgvector, Pydantic, LangGraph, LiteLLM, instructor, PostgreSQL, SQLAlchemy, Alembic, DuckDB, Polars, XGBoost, scikit-learn, MLflow, pytest, ruff, mypy, GitHub Actions.
 
 ## Data sources
 

@@ -11,6 +11,7 @@ from pydantic import BaseModel, Field
 
 from delay_copilot.db.models import DiagnosisRecord
 from delay_copilot.graph.runner import run_diagnosis
+from delay_copilot.rights.facts import PassengerInput
 from delay_copilot.schemas.diagnosis import Diagnosis
 from delay_copilot.schemas.entitlement import Entitlement
 
@@ -21,6 +22,9 @@ POLL_SECONDS = 0.5
 class DiagnoseRequest(BaseModel):
     flight_no: str = Field(pattern=r"^\s*[A-Za-z0-9]{2}\s?\d{1,4}[A-Za-z]?\s*$", examples=["AA295"])
     date: date
+    facts: PassengerInput | None = Field(
+        None, description="what only the passenger knows (fare, notice period, ...)"
+    )
 
 
 class Accepted(BaseModel):
@@ -32,6 +36,7 @@ class StatusResponse(BaseModel):
     status: Literal["pending", "running", "done", "failed"]
     result: Diagnosis | None = None
     entitlement: Entitlement | None = None
+    claim: dict[str, Any] | None = None
     events: list[dict[str, Any]] = []
     error: str | None = None
 
@@ -46,7 +51,7 @@ async def create(body: DiagnoseRequest, request: Request, tasks: BackgroundTasks
             status="pending",
             flight_no=body.flight_no.replace(" ", "").upper(),
             flight_date=body.date.isoformat(),
-            passenger=body.model_dump(mode="json", exclude={"flight_no", "date"}),
+            passenger=(body.facts.model_dump(mode="json", exclude_none=True) if body.facts else {}),
             events=[],
         )
     )
@@ -69,6 +74,7 @@ async def status(diagnosis_id: str, request: Request) -> StatusResponse:
             "status": record.status,
             "result": record.result,
             "entitlement": record.entitlement,
+            "claim": record.claim,
             "events": record.events or [],
             "error": record.error,
         }

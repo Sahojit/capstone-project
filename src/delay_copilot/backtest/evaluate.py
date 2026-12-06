@@ -68,6 +68,17 @@ def stratified_head(labels: list[CauseLabel], per_class: int) -> list[int]:
     return chosen
 
 
+async def _classify_patiently(snapshot: EvidenceSnapshot, llm: Llm, model: str) -> Any:
+    """Wait out per-minute quota errors; give up only after about ten minutes of them."""
+    for attempt in range(10):
+        try:
+            return await classify_cause(snapshot, llm, model)
+        except Exception as exc:
+            if "RateLimitError" not in f"{type(exc).__name__} {exc}" or attempt == 9:
+                raise
+            await asyncio.sleep(60)
+
+
 async def predict(snapshot: EvidenceSnapshot, llm: Llm, model: str) -> dict[str, Any]:
     key = hashlib.sha256((model + canonical_json(build_messages(snapshot))).encode()).hexdigest()
     path = CACHE_DIR / f"{key}.json"
@@ -75,7 +86,7 @@ async def predict(snapshot: EvidenceSnapshot, llm: Llm, model: str) -> dict[str,
         cached: dict[str, Any] = json.loads(path.read_text())
         return cached
     try:
-        result = await classify_cause(snapshot, llm, model)
+        result = await _classify_patiently(snapshot, llm, model)
         record = {
             "cause": result.value.primary_cause.value,
             "latency_ms": result.latency_ms,
@@ -85,7 +96,8 @@ async def predict(snapshot: EvidenceSnapshot, llm: Llm, model: str) -> dict[str,
             "failed": False,
         }
     except Exception as exc:
-        if type(exc).__name__ in ("RateLimitError", "APIConnectionError", "AuthenticationError"):
+        text = f"{type(exc).__name__} {exc}"
+        if any(k in text for k in ("RateLimitError", "APIConnectionError", "AuthenticationError")):
             raise  # quota or setup problem: stop, do not score it as a model error
         record = {"cause": "UNKNOWN", "failed": True, "error": str(exc)[:300]}
     path.write_text(json.dumps(record))

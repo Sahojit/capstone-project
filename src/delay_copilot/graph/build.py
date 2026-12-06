@@ -8,13 +8,17 @@ from langgraph.checkpoint.base import BaseCheckpointSaver
 from langgraph.graph import END, START, StateGraph
 
 from delay_copilot.config import Settings
+from delay_copilot.graph.nodes.check_entitlement import check_entitlement
 from delay_copilot.graph.nodes.classify_cause import classify_cause
+from delay_copilot.graph.nodes.draft_claim import draft_claim
 from delay_copilot.graph.nodes.freeze_snapshot import freeze_snapshot
 from delay_copilot.graph.nodes.gather_evidence import gather_evidence
 from delay_copilot.graph.nodes.resolve_flight import resolve_flight
+from delay_copilot.graph.nodes.resolve_jurisdiction import resolve_jurisdiction
 from delay_copilot.graph.nodes.trace_propagation import trace_propagation
 from delay_copilot.graph.state import DiagnosisState
 from delay_copilot.llm.client import Llm
+from delay_copilot.rights.retriever import Retriever
 from delay_copilot.schemas.evidence import EvidenceSnapshot
 from delay_copilot.tools.airport_wx import AirportWeather
 from delay_copilot.tools.prev_leg import FlightProvider
@@ -28,6 +32,7 @@ class Services:
     provider: FlightProvider
     weather: AirportWeather
     llm: Llm
+    retriever: Retriever | None = None
 
 
 def nodes(services: Services) -> list[tuple[str, Node]]:
@@ -55,12 +60,24 @@ def nodes(services: Services) -> list[tuple[str, Node]]:
             state, llm, cfg.litellm_classify_model, cfg.max_prev_leg_hops
         )
 
+    async def jurisdiction_node(state: DiagnosisState) -> dict[str, Any]:
+        return await resolve_jurisdiction(state)
+
+    async def entitlement(state: DiagnosisState) -> dict[str, Any]:
+        return await check_entitlement(state, services.retriever)
+
+    async def claim(state: DiagnosisState) -> dict[str, Any]:
+        return await draft_claim(state, llm, cfg.litellm_draft_model)
+
     return [
         ("resolve_flight", resolve),
         ("gather_evidence", gather),
         ("freeze_snapshot", freeze_snapshot),
         ("classify_cause", classify),
         ("trace_propagation", propagate),
+        ("resolve_jurisdiction", jurisdiction_node),
+        ("check_entitlement", entitlement),
+        ("draft_claim", claim),
     ]
 
 

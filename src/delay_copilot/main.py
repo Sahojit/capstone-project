@@ -8,24 +8,28 @@ import httpx
 import redis.asyncio as redis
 import structlog
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
 from prometheus_fastapi_instrumentator import Instrumentator
 from psycopg.rows import dict_row
 from psycopg_pool import AsyncConnectionPool
 from sqlalchemy import text
 
-from delay_copilot.api import routes_backtest, routes_diagnose, routes_health
-from delay_copilot.config import DATA_DIR, Settings, get_settings
+from delay_copilot.api import routes_backtest, routes_claims, routes_diagnose, routes_health
+from delay_copilot.config import DATA_DIR, PACKAGE_DIR, Settings, get_settings
 from delay_copilot.db.repo import SqlCache, SqlRepo
 from delay_copilot.db.session import make_engine, make_sessions
 from delay_copilot.graph.build import Services, build_graph
 from delay_copilot.graph.runner import run_diagnosis
 from delay_copilot.llm.client import LiteLlm
+from delay_copilot.rights.retriever import Embedder, Reranker, Retriever
 from delay_copilot.tools.airport_wx import AirportWeather
 from delay_copilot.tools.bts_replay import BtsReplay
 from delay_copilot.tools.cache import Cache
 from delay_copilot.tools.flight_status import AeroDataBox
 from delay_copilot.tools.prev_leg import FlightProvider
+
+STATIC_DIR = PACKAGE_DIR.parents[1] / "static"
 
 
 def configure_logging() -> None:
@@ -77,9 +81,12 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     await checkpointer.setup()
 
     cache = SqlCache(sessions)
+    llm = LiteLlm(cfg)
+    retriever = Retriever(sessions, Embedder(cfg.embed_model), Reranker(cfg.rerank_model))
     services = Services(
-        cfg, make_provider(cfg, client, cache), AirportWeather(client, cache), LiteLlm(cfg)
+        cfg, make_provider(cfg, client, cache), AirportWeather(client, cache), llm, retriever
     )
+    app.state.llm, app.state.settings = llm, cfg
     app.state.repo = SqlRepo(sessions)
     app.state.graph = build_graph(services, checkpointer)
     app.state.callbacks = tracing_callbacks(cfg)
@@ -114,7 +121,9 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 def create_app(use_lifespan: bool = True) -> FastAPI:
     configure_logging()
     app = FastAPI(title="Delay Copilot", lifespan=lifespan if use_lifespan else None)
-    for module in (routes_diagnose, routes_backtest, routes_health):
+    for module in (routes_diagnose, routes_claims, routes_backtest, routes_health):
         app.include_router(module.router)
+    if STATIC_DIR.exists():
+        app.mount("/demo", StaticFiles(directory=STATIC_DIR, html=True), name="demo")
     Instrumentator().instrument(app).expose(app, include_in_schema=False)
     return app

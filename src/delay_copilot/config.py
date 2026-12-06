@@ -31,6 +31,7 @@ class Settings(BaseSettings):
     llm_seed: int = 42
     max_prev_leg_hops: int = 3
     groq_rpm_limit: int = 30
+    groq_tpm_limit: int = 8000  # Groq free tier; raise it on a paid plan
 
     embed_model: str = "BAAI/bge-small-en-v1.5"
     rerank_model: str = "BAAI/bge-reranker-base"
